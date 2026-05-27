@@ -26,5 +26,19 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem('hrms_user')
   }
 
-  return { user, login, logout }
+function updateName(name) {
+    if (user.value) {
+      user.value.name = name
+      localStorage.setItem('hrms_user', JSON.stringify(user.value))
+    }
+  }
+
+  function updatePassword(password) {
+    if (user.value) {
+      user.value.password = password
+      localStorage.setItem('hrms_user', JSON.stringify(user.value))
+    }
+  }
+
+  return { user, login, logout, updateName, updatePassword }
 })
